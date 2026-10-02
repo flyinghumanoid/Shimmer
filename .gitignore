@@ -1,6 +1,6 @@
 *.iml
 .gradle/
-/local.properties
+.kotlin/
 /.idea/
 .DS_Store
 /build/
@@ -11,4 +11,3 @@ local.properties
 *.hprof
 /app/build/
 /app/release/
-/app/schemas/

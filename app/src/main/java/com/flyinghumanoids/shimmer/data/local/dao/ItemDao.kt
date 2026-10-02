@@ -1,10 +1,9 @@
 package com.flyinghumanoids.shimmer.data.local.dao
 
 import androidx.room.Dao
-import androidx.room.Insert
-import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Update
+import androidx.room.Upsert
 import com.flyinghumanoids.shimmer.data.local.entity.ItemEntity
 import com.flyinghumanoids.shimmer.data.local.entity.ItemStatus
 import kotlinx.coroutines.flow.Flow
@@ -35,7 +34,7 @@ interface ItemDao {
     )
     fun search(query: String, status: ItemStatus = ItemStatus.ACTIVE): Flow<List<ItemEntity>>
 
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    @Upsert
     suspend fun upsert(item: ItemEntity)
 
     @Update

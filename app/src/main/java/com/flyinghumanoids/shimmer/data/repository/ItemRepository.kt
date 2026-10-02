@@ -12,8 +12,4 @@ interface ItemRepository {
     suspend fun addItem(item: Item)
     suspend fun updateItem(item: Item)
     suspend fun archiveItem(id: String)
-
-    // Phase 2 seam (see Architecture.md): AI-assisted identification plugs in here
-    // without the UI/ViewModel layer needing to know the suggestion's source.
-    // suspend fun suggestLabel(photoUri: String): LabelSuggestion
 }

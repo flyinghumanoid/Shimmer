@@ -1,10 +1,8 @@
 package com.flyinghumanoids.shimmer.data.local.dao
 
 import androidx.room.Dao
-import androidx.room.Insert
-import androidx.room.OnConflictStrategy
 import androidx.room.Query
-import androidx.room.Update
+import androidx.room.Upsert
 import com.flyinghumanoids.shimmer.data.local.entity.CategoryEntity
 import kotlinx.coroutines.flow.Flow
 
@@ -16,9 +14,6 @@ interface CategoryDao {
     @Query("SELECT * FROM categories WHERE id = :id")
     suspend fun getById(id: String): CategoryEntity?
 
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    @Upsert
     suspend fun upsert(category: CategoryEntity)
-
-    @Update
-    suspend fun update(category: CategoryEntity)
 }

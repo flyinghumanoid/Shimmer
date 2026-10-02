@@ -7,8 +7,8 @@ tags: [shimmer, roadmap]
 ## Phase 1 — MVP (Android, manual entry)
 Reference: [[MVP Scope]], [[Data Model]], [[Tech Stack]], [[Architecture]]
 
-- [ ] Scaffold Android project (Kotlin + Compose + Room + CameraX)
-- [ ] Define Room entities/DAOs for Item, Category, Location
+- [x] Scaffold Android project (Kotlin + Compose + Room + CameraX)
+- [x] Define Room entities/DAOs for Item, Category, Location
 - [ ] Build Capture flow (photo → name → category → location → save)
 - [ ] Build Search flow (FTS query → results list → detail view)
 - [ ] Build Catalog browse (by room, by category)
