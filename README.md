@@ -17,6 +17,10 @@ Phase 1 features are built and running; next is dogfooding with real household i
   match), across name, category, location, tags and notes.
 - **Browse**: filter chips by category and by room, on the same home screen as search.
 - **Detail**: photos, where it lives, edit, "Used up" (archive, keeps history), delete.
+- **Backup**: ⋮ menu on the home screen exports the whole catalog and photos to a `.zip`
+  (`catalog.json` + `photos/`) anywhere the system file picker can save, and imports one back.
+  Import merges and never deletes: categories and locations match by name, and the most recently
+  edited copy of an item wins.
 
 ## Stack
 
@@ -38,6 +42,7 @@ app/src/main/java/com/flyinghumanoids/shimmer/
     local/       Room entities, DAOs, database, type converters
     repository/  Repository interfaces + impl, ItemSearch (pure, unit-tested)
     photo/       Photo file storage (filesDir/photos)
+    backup/      Export/import (.zip), BackupMerge (pure, unit-tested)
     model/       Domain models used by UI/ViewModel, entity<->domain mappers
   di/            Hilt modules
 ```

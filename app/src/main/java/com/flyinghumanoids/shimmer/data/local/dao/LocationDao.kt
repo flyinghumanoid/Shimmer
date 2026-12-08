@@ -1,6 +1,8 @@
 package com.flyinghumanoids.shimmer.data.local.dao
 
 import androidx.room.Dao
+import androidx.room.Insert
+import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Upsert
 import com.flyinghumanoids.shimmer.data.local.entity.LocationEntity
@@ -13,6 +15,9 @@ interface LocationDao {
 
     @Query("SELECT * FROM locations WHERE id = :id")
     suspend fun getById(id: String): LocationEntity?
+
+    @Query("SELECT * FROM locations")
+    suspend fun getAll(): List<LocationEntity>
 
     @Query("SELECT DISTINCT room FROM locations ORDER BY room COLLATE NOCASE ASC")
     fun observeRooms(): Flow<List<String>>
@@ -28,6 +33,9 @@ interface LocationDao {
         """
     )
     suspend fun find(room: String, storageUnit: String, detail: String): LocationEntity?
+
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun insertAll(locations: List<LocationEntity>)
 
     @Upsert
     suspend fun upsert(location: LocationEntity)

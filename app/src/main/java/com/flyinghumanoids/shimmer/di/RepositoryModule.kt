@@ -1,5 +1,7 @@
 package com.flyinghumanoids.shimmer.di
 
+import com.flyinghumanoids.shimmer.data.backup.BackupRepositoryImpl
+import com.flyinghumanoids.shimmer.data.repository.BackupRepository
 import com.flyinghumanoids.shimmer.data.repository.CategoryRepository
 import com.flyinghumanoids.shimmer.data.repository.ItemRepository
 import com.flyinghumanoids.shimmer.data.repository.LocationRepository
@@ -26,4 +28,8 @@ abstract class RepositoryModule {
     @Binds
     @Singleton
     abstract fun bindLocationRepository(impl: LocationRepositoryImpl): LocationRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindBackupRepository(impl: BackupRepositoryImpl): BackupRepository
 }

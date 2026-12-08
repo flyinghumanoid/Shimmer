@@ -42,7 +42,8 @@ Reference: [[AR-VR Wayfinding]]
 ## Cross-cutting / revisit periodically
 
 - [ ] Multi-device sync decision (see [[Tech Stack]]) — revisit once MVP is proven useful across more than one device
-- [ ] Backup/export of the catalog (don't want to lose this data)
+- [x] Backup/export of the catalog: manual export/import of a .zip (catalog.json + photos) via the system file picker; import merges, never deletes
+- [ ] Automatic backups (e.g. scheduled export to a folder or a machine on the home network): revisit after dogfooding
 - [ ] Notifications (e.g. "you archived Bandaids as used up — restock?") — not scoped yet, park it here
 
 ## Sequencing notes

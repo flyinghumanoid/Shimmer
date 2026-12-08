@@ -25,6 +25,9 @@ interface ItemDao {
     @Query("SELECT * FROM items WHERE status = :status ORDER BY updatedAt DESC")
     fun observeByStatus(status: ItemStatus = ItemStatus.ACTIVE): Flow<List<ItemEntity>>
 
+    @Query("SELECT * FROM items")
+    suspend fun getAll(): List<ItemEntity>
+
     @Query("SELECT * FROM items WHERE id = :id")
     suspend fun getById(id: String): ItemEntity?
 
@@ -45,6 +48,9 @@ interface ItemDao {
 
     @Upsert
     suspend fun upsert(item: ItemEntity)
+
+    @Upsert
+    suspend fun upsertAll(items: List<ItemEntity>)
 
     @Query("UPDATE items SET status = :status, updatedAt = :updatedAt WHERE id = :id")
     suspend fun setStatus(id: String, status: ItemStatus, updatedAt: Long)

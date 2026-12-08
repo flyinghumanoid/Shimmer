@@ -14,9 +14,12 @@ class PhotoStorage @Inject constructor(
 ) {
     private val photoDir = File(context.filesDir, "photos")
 
-    fun newPhotoFile(): File {
+    fun newPhotoFile(): File = fileFor("${UUID.randomUUID()}.jpg")
+
+    /** The file a photo named [name] (a bare file name, no folders) is stored at. */
+    fun fileFor(name: String): File {
         photoDir.mkdirs()
-        return File(photoDir, "${UUID.randomUUID()}.jpg")
+        return File(photoDir, name)
     }
 
     fun delete(path: String) {
