@@ -9,10 +9,13 @@ Reference: [[MVP Scope]], [[Data Model]], [[Tech Stack]], [[Architecture]]
 
 - [x] Scaffold Android project (Kotlin + Compose + Room + CameraX)
 - [x] Define Room entities/DAOs for Item, Category, Location
-- [ ] Build Capture flow (photo → name → category → location → save)
-- [ ] Build Search flow (FTS query → results list → detail view)
-- [ ] Build Catalog browse (by room, by category)
-- [ ] Seed a starter category list
+- [x] Build Capture flow (photo → name → category → location → save)
+- [x] Build Search flow (in-memory search → results list → detail view)
+- [x] Build Catalog browse (by room, by category)
+- [x] Seed a starter category list
+- [x] Build in Android Studio and fix any compile errors
+- [ ] Run `./gradlew test` (search unit tests)
+- [ ] Test camera capture on a real phone
 - [ ] Internal dogfood: log 20-30 real household items
 - [ ] Fix friction points found during dogfooding
 - [ ] **Milestone: daily-usable MVP**

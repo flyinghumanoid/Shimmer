@@ -1,77 +1,46 @@
 package com.flyinghumanoids.shimmer.ui
 
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.AddAPhoto
-import androidx.compose.material.icons.filled.Category
-import androidx.compose.material.icons.filled.Search
-import androidx.compose.material3.Icon
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.navigation.NavDestination.Companion.hierarchy
-import androidx.navigation.NavGraph.Companion.findStartDestination
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
-import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.flyinghumanoids.shimmer.ui.capture.CaptureScreen
-import com.flyinghumanoids.shimmer.ui.catalog.CatalogBrowseScreen
-import com.flyinghumanoids.shimmer.ui.search.SearchScreen
+import androidx.navigation.navArgument
+import com.flyinghumanoids.shimmer.ui.detail.DetailScreen
+import com.flyinghumanoids.shimmer.ui.editor.EditorScreen
+import com.flyinghumanoids.shimmer.ui.editor.ITEM_ID_ARG
+import com.flyinghumanoids.shimmer.ui.home.HomeScreen
 
-private sealed class TopLevelDestination(val route: String, val label: String, val icon: androidx.compose.ui.graphics.vector.ImageVector) {
-    data object Catalog : TopLevelDestination("catalog", "Catalog", Icons.Filled.Category)
-    data object Capture : TopLevelDestination("capture", "Capture", Icons.Filled.AddAPhoto)
-    data object Search : TopLevelDestination("search", "Search", Icons.Filled.Search)
-}
+private const val HOME = "home"
+private const val NEW_ITEM = "edit"
+private const val EDIT_ITEM = "edit/{$ITEM_ID_ARG}"
+private const val DETAIL = "detail/{$ITEM_ID_ARG}"
 
-private val topLevelDestinations = listOf(
-    TopLevelDestination.Catalog,
-    TopLevelDestination.Capture,
-    TopLevelDestination.Search,
-)
-
+// One home screen (search + browse) rather than tabs: finding and adding are each one tap away.
 @Composable
 fun ShimmerNavHost(modifier: Modifier = Modifier) {
     val navController = rememberNavController()
+    val itemIdArg = listOf(navArgument(ITEM_ID_ARG) { type = NavType.StringType })
 
-    Scaffold(
-        modifier = modifier,
-        bottomBar = {
-            val navBackStackEntry by navController.currentBackStackEntryAsState()
-            val currentDestination = navBackStackEntry?.destination
-
-            NavigationBar {
-                topLevelDestinations.forEach { destination ->
-                    val selected = currentDestination?.hierarchy?.any { it.route == destination.route } == true
-                    NavigationBarItem(
-                        selected = selected,
-                        onClick = {
-                            navController.navigate(destination.route) {
-                                popUpTo(navController.graph.findStartDestination().id) { saveState = true }
-                                launchSingleTop = true
-                                restoreState = true
-                            }
-                        },
-                        icon = { Icon(destination.icon, contentDescription = destination.label) },
-                        label = { Text(destination.label) },
-                    )
-                }
-            }
-        },
-    ) { padding ->
-        NavHost(
-            navController = navController,
-            startDestination = TopLevelDestination.Catalog.route,
-            modifier = Modifier.padding(padding),
-        ) {
-            composable(TopLevelDestination.Catalog.route) { CatalogBrowseScreen() }
-            composable(TopLevelDestination.Capture.route) { CaptureScreen() }
-            composable(TopLevelDestination.Search.route) { SearchScreen() }
+    NavHost(navController = navController, startDestination = HOME, modifier = modifier) {
+        composable(HOME) {
+            HomeScreen(
+                onAdd = { navController.navigate(NEW_ITEM) },
+                onOpen = { id -> navController.navigate("detail/$id") },
+            )
+        }
+        composable(NEW_ITEM) {
+            EditorScreen(onDone = { navController.popBackStack() })
+        }
+        composable(EDIT_ITEM, arguments = itemIdArg) {
+            EditorScreen(onDone = { navController.popBackStack() })
+        }
+        composable(DETAIL, arguments = itemIdArg) {
+            DetailScreen(
+                onBack = { navController.popBackStack() },
+                onEdit = { id -> navController.navigate("edit/$id") },
+            )
         }
     }
 }

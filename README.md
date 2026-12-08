@@ -8,10 +8,15 @@ Compose, Room, and CameraX.
 
 ## Status
 
-Project skeleton scaffolded per [Roadmap](docs/Roadmap.md) Phase 1: Room entities/DAOs for
-`Item`, `Category`, `Location` are in place, navigation shell with placeholder Catalog / Capture /
-Search screens, Hilt DI wired up. Capture flow, Search flow (FTS5), and Catalog browsing are not
-implemented yet.
+Phase 1 features are built and running; next is dogfooding with real household items:
+
+- **Add item**: the camera opens first, then name, category, room, shelf/bin, quantity, tags and
+  notes. Category, room and shelf default to the last ones used, and typing a new one creates it
+  on save.
+- **Search**: multi-word and punctuation-insensitive (`band aid`, `bandaids` and `Band-Aids` all
+  match), across name, category, location, tags and notes.
+- **Browse**: filter chips by category and by room, on the same home screen as search.
+- **Detail**: photos, where it lives, edit, "Used up" (archive, keeps history), delete.
 
 ## Stack
 
@@ -28,10 +33,11 @@ for the full rationale.
 
 ```
 app/src/main/java/com/flyinghumanoids/shimmer/
-  ui/            Compose screens (capture, catalog, search, detail, theme) + nav host
+  ui/            Compose screens (home = search + browse, editor + camera, detail), theme, nav host
   data/
     local/       Room entities, DAOs, database, type converters
-    repository/  Repository interfaces + impl
+    repository/  Repository interfaces + impl, ItemSearch (pure, unit-tested)
+    photo/       Photo file storage (filesDir/photos)
     model/       Domain models used by UI/ViewModel, entity<->domain mappers
   di/            Hilt modules
 ```
@@ -48,6 +54,7 @@ workflow.
 
 ```
 ./gradlew assembleDebug
+./gradlew test
 ```
 
 Requires JDK 17+ and the Android SDK (compileSdk/targetSdk 37, minSdk 26). Open in Android Studio

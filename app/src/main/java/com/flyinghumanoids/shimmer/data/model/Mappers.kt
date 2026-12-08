@@ -1,5 +1,6 @@
 package com.flyinghumanoids.shimmer.data.model
 
+import com.flyinghumanoids.shimmer.data.local.ItemListingRow
 import com.flyinghumanoids.shimmer.data.local.entity.CategoryEntity
 import com.flyinghumanoids.shimmer.data.local.entity.ItemEntity
 import com.flyinghumanoids.shimmer.data.local.entity.ItemStatus as EntityItemStatus
@@ -53,4 +54,10 @@ fun Item.toEntity() = ItemEntity(
     suggestedName = suggestedName,
     createdAt = createdAt,
     updatedAt = updatedAt,
+)
+
+fun ItemListingRow.toDomain() = ItemListing(
+    item = item.toDomain(),
+    categoryName = categoryName,
+    location = location.toDomain(),
 )

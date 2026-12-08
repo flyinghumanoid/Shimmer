@@ -1,6 +1,7 @@
 package com.flyinghumanoids.shimmer.data.repository.impl
 
 import com.flyinghumanoids.shimmer.data.local.dao.CategoryDao
+import com.flyinghumanoids.shimmer.data.local.entity.CategoryEntity
 import com.flyinghumanoids.shimmer.data.model.Category
 import com.flyinghumanoids.shimmer.data.model.toDomain
 import com.flyinghumanoids.shimmer.data.model.toEntity
@@ -18,4 +19,22 @@ class CategoryRepositoryImpl @Inject constructor(
     override suspend fun getById(id: String): Category? = categoryDao.getById(id)?.toDomain()
 
     override suspend fun upsert(category: Category) = categoryDao.upsert(category.toEntity())
+
+    override suspend fun seedIfEmpty() {
+        if (categoryDao.count() > 0) return
+        categoryDao.insertAll(STARTER_CATEGORIES.map { CategoryEntity(name = it) })
+    }
+
+    private companion object {
+        val STARTER_CATEGORIES = listOf(
+            "First Aid",
+            "Tools",
+            "Cleaning Supplies",
+            "Project Materials",
+            "Kitchen",
+            "Batteries & Electronics",
+            "Office & School",
+            "Seasonal",
+        )
+    }
 }

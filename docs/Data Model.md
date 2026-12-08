@@ -6,6 +6,11 @@ tags: [shimmer, technical, data]
 
 Designed for the [[MVP Scope]] first, with fields left room to grow into [[AI-Assisted Identification]] and [[AR-VR Wayfinding]] without a schema rewrite.
 
+> **As built (Phase 1):** search is in-memory (`ItemSearch`), not an FTS5 table, so there is no
+> `SearchIndex` entity. A household catalog is small enough that filtering in memory is simpler
+> and more forgiving (multi-word, punctuation-insensitive). `reference_photo_uri`,
+> `anchor_coordinates` and `suggested_name` exist in the schema but are unused.
+
 ## Entities
 
 ### `Item`
