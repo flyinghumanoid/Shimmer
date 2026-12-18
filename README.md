@@ -64,3 +64,7 @@ workflow.
 
 Requires JDK 17+ and the Android SDK (compileSdk/targetSdk 37, minSdk 26). Open in Android Studio
 for the easiest first run.
+
+## License
+
+[MIT](LICENSE) © 2026 flyinghumanoid
