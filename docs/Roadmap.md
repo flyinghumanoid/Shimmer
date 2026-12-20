@@ -4,7 +4,7 @@ tags: [shimmer, roadmap]
 
 # Roadmap
 
-## Phase 1 — MVP (Android, manual entry)
+## Phase 1 — MVP (Android, manual entry) ✅ complete
 Reference: [[MVP Scope]], [[Data Model]], [[Tech Stack]], [[Architecture]]
 
 - [x] Scaffold Android project (Kotlin + Compose + Room + CameraX)
@@ -14,11 +14,22 @@ Reference: [[MVP Scope]], [[Data Model]], [[Tech Stack]], [[Architecture]]
 - [x] Build Catalog browse (by room, by category)
 - [x] Seed a starter category list
 - [x] Build in Android Studio and fix any compile errors
-- [ ] Run `./gradlew test` (search unit tests)
-- [ ] Test camera capture on a real phone
-- [ ] Internal dogfood: log 20-30 real household items
-- [ ] Fix friction points found during dogfooding
-- [ ] **Milestone: daily-usable MVP**
+- [x] Run `./gradlew test` (search unit tests)
+- [x] Test camera capture on a real phone
+- [x] Internal dogfood: log 20-30 real household items
+- [x] Fix friction points found during dogfooding. Biggest one left, typing item names, moves to Phase 2
+- [x] **Milestone: daily-usable MVP**
+
+## Container Tags (NFC), in progress
+Reference: [[Container Tags]]
+
+- [x] Confirm the stickers are NFC (13.56 MHz), not UHF RFID
+- [ ] Location screen: items in a location, edit location
+- [ ] Schema v2: `tagId` on Location + migration + backup field
+- [ ] Link a tag; tap a tag to open the box's contents
+- [ ] Write a Shimmer record to tags so a tap opens the app from anywhere
+- [ ] Tap a tag in the add/edit form to fill in the location
+- [ ] **Milestone: tap a box, see what's inside without opening it**
 
 ## Phase 2 — AI-Assisted Identification
 Reference: [[AI-Assisted Identification]]
